@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Be a Responsible Marites </title>
+    
+    <link rel="icon" href="checked.png" type="image/png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/phosphor-icons"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* NEW PALETTE FROM IMAGE */
+            --color-bg: #FFE08F;     /* Yellow/Cream */
+            --color-bg-dark: #FFD570; /* Slightly darker yellow for gradient depth */
+            --color-text: #060771;    /* Dark Blue */
+            --color-primary: #BF1A1A; /* Red */
+            --color-accent1: #FFC50F; /* Yellow */
+            --color-accent2: #060771; /* Dark Blue (Used as accent background too) */
+            --color-white: #ffffff;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: radial-gradient(circle at 50% 50%, var(--color-bg) 0%, var(--color-bg-dark) 100%);
+            color: var(--color-text);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* --- ENHANCED GLASS STYLES --- */
+        .glass-nav {
+            background: linear-gradient(135deg, rgba(255, 224, 143, 0.6), rgba(255, 224, 143, 0.3));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+            border-top: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(6, 7, 113, 0.1); 
+            transition: all 0.3s ease;
+        }
+
+        .glass-nav:hover {
+             background: linear-gradient(135deg, rgba(255, 224, 143, 0.8), rgba(255, 224, 143, 0.5));
+        }
+
+        /* Polka Dot Pattern Overlay */
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(var(--color-primary) 1.5px, transparent 1.5px);
+            background-size: 40px 40px;
+            opacity: 0.15; 
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Animated Background Bubbles */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .background-animation li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(191, 26, 26, 0.2); 
+            animation: floatUp 25s linear infinite;
+            bottom: -150px;
+            border-radius: 50%;
+        }
+
+        .background-animation li:nth-child(odd) {
+            border-radius: 20%;
+            background: rgba(6, 7, 113, 0.15); 
+        }
+
+        /* Specific bubbles using other palette colors */
+        .background-animation li:nth-child(4) { background: rgba(255, 108, 12, 0.2); } 
+        .background-animation li:nth-child(6) { background: rgba(255, 255, 255, 0.4); } 
+
+        .background-animation li:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .background-animation li:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .background-animation li:nth-child(3) { left: 70%; width: 40px; height: 40px; animation-delay: 4s; }
+        .background-animation li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .background-animation li:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .background-animation li:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+        .background-animation li:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+        .background-animation li:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+        .background-animation li:nth-child(9) { left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+        .background-animation li:nth-child(10) { left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Nav Links */
+        .nav-link.active {
+            font-weight: 700;
+            color: var(--color-primary);
+            border-bottom: 2px solid var(--color-primary);
+        }
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--color-primary);
+            transform-origin: bottom right;
+            transition: transform 0.25s ease-out;
+        }
+        .nav-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+        .nav-link.active::after {
+            transform: scaleX(1);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(6, 7, 113, 0.7); 
+            padding: 10px;
+        }
+
+        .modal-content {
+            position: relative;
+            background-color: #ffffff; 
+            margin: 5% auto;
+            padding: 24px;
+            border: 4px solid var(--color-text);
+            width: 95%;
+            max-width: 700px;
+            border-radius: 1.5rem; 
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page-fade-in { animation: pageFadeIn 0.4s ease-in-out; }
+
+        /* Slider */
+        .slider-container { position: relative; overflow: hidden; }
+        .slider-slide { display: none; animation: fadeEffect 0.5s; }
+        .slider-slide.active { display: block; }
+        @keyframes fadeEffect { from { opacity: 0.4; } to { opacity: 1; } }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: white;
+            background-color: var(--color-primary);
+            border-radius: 9999px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+            z-index: 10;
+            transition: background-color 0.3s ease;
+            border: 2px solid var(--color-text);
+        }
+        .slider-arrow:hover { background-color: var(--color-text); }
+
+        .slider-dots { text-align: center; padding-top: 1rem; }
+        .slider-dot {
+            cursor: pointer;
+            height: 12px;
+            width: 12px;
+            margin: 0 4px;
+            background-color: rgba(6, 7, 113, 0.3);
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+        }
+        .slider-dot:hover { background-color: var(--color-accent1); }
+        .slider-dot.active { background-color: var(--color-text); }
+        
+        .font-title { font-family: 'Fredoka One', cursive; letter-spacing: 1px; }
+        .font-heading { font-family: 'Nunito', sans-serif; font-weight: 800; }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            padding: 0.75rem 1.5rem;
+            border: 4px solid var(--color-text);
+            border-radius: 1rem;
+            text-align: center;
+            text-transform: uppercase;
+            background-color: var(--color-primary); 
+            color: white; 
+            box-shadow: 4px 4px 0 var(--color-text);
+            transition: all 0.15s ease-out;
+        }
+        .btn:hover {
+            transform: translate(2px, 2px) scale(1.05);
+            box-shadow: 2px 2px 0 var(--color-text);
+        }
+        .btn-accent1 {
+            background-color: var(--color-accent1); 
+            color: white;
+        }
+        .btn-accent2 {
+            background-color: var(--color-accent2); 
+            color: white;
+        }
+
+        /* Marquee */
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            background-color: var(--color-primary); 
+            color: white;
+            display: flex;
+        }
+        .marquee-content { display: flex; animation: marquee-scroll 30s linear infinite; }
+        .marquee-item { flex-shrink: 0; padding: 0 2rem; font-family: 'Nunito', sans-serif; font-weight: 800; }
+        @keyframes marquee-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+        /* Scroll Animation */
+        .fade-in-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+
+        /* Mobile Menu */
+        #mobile-menu {
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(255, 224, 143, 0.95), rgba(255, 224, 143, 0.8));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        #mobile-menu.open { max-height: 300px; opacity: 1; }
+
+        hr.styled {
+            border: 0;
+            height: 4px;
+            background-color: var(--color-text);
+            opacity: 0.2;
+            margin-top: 4rem;
+            margin-bottom: 4rem;
+            border-radius: 2px;
+        }
+
+        /* --- HOVER INTERACTION STYLES --- */
+        .interactive-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: white;
+            color: var(--color-text);
+            cursor: default;
+        }
+        .interactive-card:hover {
+            transform: translateY(-8px) scale(1.02) rotate(1deg);
+            color: white !important;
+            border-color: white !important;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .interactive-card:hover h4,
+        .interactive-card:hover p,
+        .interactive-card:hover span,
+        .interactive-card:hover i {
+            color: white !important;
+            transition: color 0.2s ease;
+        }
+        .hover-bg-red:hover { background-color: var(--color-primary); }
+        .hover-bg-blue:hover { background-color: var(--color-accent2); }
+        .hover-bg-orange:hover { background-color: var(--color-accent1); }
+        .interactive-card:hover .icon-bg {
+            background-color: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        /* --- NEW ANIMATIONS FOR HERO --- */
+        @keyframes floatImage {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating-animation {
+            animation: floatImage 4s ease-in-out infinite;
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateX(20px);
+        }
+        @keyframes slideInRight {
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+
+    </style>
+</head>
+<body class="bg-[var(--color-bg)] min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <div class="bg-pattern"></div>
+
+    <ul class="background-animation">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+    </ul>
+
+    <header class="sticky top-0 glass-nav z-50">
+        <div class="marquee-container py-1 md:py-2">
+            <div class="marquee-content text-sm md:text-base text-white"> 
+                <span class="marquee-item">🌸 BE A RESPONSIBLE MARITES 🌸</span>
+                <span class="marquee-item">🌸 BE A RESPONSIBLE MARITES 🌸</span>
+                <span class="marquee-item">🌸 BE A RESPONSIBLE MARITES 🌸</span>
+                <span class="marquee-item">🌸 BE A RESPONSIBLE MARITES 🌸</span>
+            </div>
+            <div class="marquee-content text-sm md:text-base text-white"> 
+                <span class="marquee-item">🌸 BE A RESPONSIBLE MARITES 🌸</span>
+                <span class="marquee-item">🌸 BE A RESPONSIBLE MARITES 🌸</span>
+                <span class="marquee-item">🌸 BE A RESPONSIBLE MARITES 🌸</span>
+                <span class="marquee-item">🌸 BE A RESPONSIBLE MARITES 🌸</span>
+            </div>
+        </div>
+        <nav class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between md:justify-center items-center h-16">
+                
+                <div class="md:hidden font-title text-xl text-[var(--color-text)] flex items-center gap-2">
+                    🌸 MARITES TOOLKIT
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-[var(--color-text)] focus:outline-none" onclick="toggleMobileMenu()">
+                    <i class="ph ph-list text-3xl"></i>
+                </button>
+
+                <div class="hidden md:flex justify-center items-center w-full space-x-12">
+                    <button class="nav-link font-heading text-[var(--color-text)] hover:text-[var(--color-primary)] px-3 py-2 rounded-md text-sm md:text-base active transition-all duration-300" data-page="home">HOME</button>
+                    <button class="nav-link font-heading text-[var(--color-text)] hover:text-[var(--color-primary)] px-3 py-2 rounded-md text-sm md:text-base transition-all duration-300" data-page="toolkit">TOOLKIT</button>
+                    <button class="nav-link font-heading text-[var(--color-text)] hover:text-[var(--color-primary)] px-3 py-2 rounded-md text-sm md:text-base transition-all duration-300" data-page="campaign">CAMPAIGN</button>
+                    <button class="nav-link font-heading text-[var(--color-text)] hover:text-[var(--color-primary)] px-3 py-2 rounded-md text-sm md:text-base transition-all duration-300" data-page="about">ABOUT</button>
+                </div>
+            </div>
+            
+            <div id="mobile-menu" class="md:hidden flex flex-col space-y-2 pb-4">
+                <button class="nav-link block w-full text-left font-heading text-[var(--color-text)] hover:bg-white/30 px-3 py-2 rounded-md text-base transition-all duration-300" data-page="home" onclick="toggleMobileMenu()">HOME</button>
+                <button class="nav-link block w-full text-left font-heading text-[var(--color-text)] hover:bg-white/30 px-3 py-2 rounded-md text-base transition-all duration-300" data-page="toolkit" onclick="toggleMobileMenu()">TOOLKIT</button>
+                <button class="nav-link block w-full text-left font-heading text-[var(--color-text)] hover:bg-white/30 px-3 py-2 rounded-md text-base transition-all duration-300" data-page="campaign" onclick="toggleMobileMenu()">CAMPAIGN</button>
+                <button class="nav-link block w-full text-left font-heading text-[var(--color-text)] hover:bg-white/30 px-3 py-2 rounded-md text-base transition-all duration-300" data-page="about" onclick="toggleMobileMenu()">ABOUT</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow relative z-10"> 
+        <section id="page-home" class="page-content" data-page="home">
+            
+            <div class="max-w-6xl mx-auto px-6 py-12 md:py-24 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center mb-12 md:mb-24 fade-in-on-scroll">
+                <div class="text-center md:text-left">
+                    <h2 class="font-title text-4xl md:text-7xl text-[var(--color-text)] mb-4">Welcome, Responsible Marites!</h2>
+                    <h3 class="font-heading text-xl md:text-3xl text-[var(--color-primary)] mb-6">Chismis na May Konsensya. Usisero, Pero Matalino.</h3>
+                    <p class="text-[var(--color-text)] text-base md:text-lg mb-8">
+                        Hey there, Marites! ✨💎✨ Before you share that "latest scoop," take a quick scroll through this
+                        space created for you — the curious, the talkative, the socially connected Filipino who loves a good
+                        story but also cares about truth, kindness, and responsibility.
+                    </p>
+                    <a href="#explore-now" class="btn text-lg">
+                        MORE 
+                    </a>
+                </div>
+                <div class="order-first md:order-last">
+                    <img src="wc.png" alt="Group of people on phones" class="rounded-2xl shadow-xl w-full border-4 border-[var(--color-text)] object-cover h-[300px] md:h-[500px] transition-all duration-300 hover:scale-105 hover:opacity-90 hover:rotate-1">
+                </div>
+            </div>
+
+            <div class="bg-[var(--color-accent2)] text-white py-12 md:py-24 mb-12 md:mb-24 fade-in-on-scroll rounded-3xl mx-4 border-4 border-[var(--color-text)]">
+                <div class="max-w-4xl mx-auto px-6">
+                    <p class="text-center text-lg md:text-2xl font-heading leading-relaxed mb-8 md:mb-12">
+                        Here at Responsible Marites website, we celebrate the joy of kwentuhan while
+                        learning how to become wiser, more mindful digital citizens. This campaign was
+                        made to help you:
+                    </p>
+                    <div class="space-y-6">
+                        <div class="interactive-card hover-bg-red flex items-center p-4 md:p-6 rounded-2xl shadow-lg border-4 border-[var(--color-text)]">
+                            <div class="flex-shrink-0 bg-red-100 icon-bg p-3 rounded-full mr-4 md:mr-5 transition-colors duration-300">
+                                <i class="ph ph-chat-circle-dots text-2xl md:text-3xl text-[var(--color-primary)]"></i>
+                            </div>
+                            <span class="text-base md:text-lg font-semibold">Spot the tricks and emotional hooks used in online gossip.</span>
+                        </div>
+                        
+                        <div class="interactive-card hover-bg-orange flex items-center p-4 md:p-6 rounded-2xl shadow-lg border-4 border-[var(--color-text)]">
+                            <div class="flex-shrink-0 bg-orange-100 icon-bg p-3 rounded-full mr-4 md:mr-5 transition-colors duration-300">
+                                <i class="ph ph-brain text-2xl md:text-3xl text-[var(--color-accent1)]"></i>
+                            </div>
+                            <span class="text-base md:text-lg font-semibold">Practice empathy and accountability in every post and conversation.</span>
+                        </div>
+                        
+                        <div class="interactive-card hover-bg-blue flex items-center p-4 md:p-6 rounded-2xl shadow-lg border-4 border-[var(--color-text)]">
+                            <div class="flex-shrink-0 bg-blue-100 icon-bg p-3 rounded-full mr-4 md:mr-5 transition-colors duration-300">
+                                <i class="ph ph-heart text-2xl md:text-3xl text-[var(--color-text)]"></i>
+                            </div>
+                            <span class="text-base md:text-lg font-semibold">Think critically before reacting, commenting, or sharing.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="explore-now" class="bg-[var(--color-primary)] text-white py-16 md:py-28 text-center fade-in-on-scroll border-y-4 border-[var(--color-text)]">
+                <div class="max-w-5xl mx-auto px-6">
+                    <h2 class="font-title text-4xl md:text-6xl mb-6">EXPLORE NOW!</h2>
+                    <p class="text-lg md:text-2xl mb-12 leading-relaxed font-heading">
+                        Because being a Marites isn't bad — as long as you're a Matalinong Marites! 🌿
+                        Play with our interactive guides, and join the movement to turn tsismis into a tool for
+                        awareness, not division.
+                    </p>
+                    <img src="first.png" alt="Explore guides" class="rounded-2xl shadow-xl w-full max-w-3xl mx-auto mb-12 border-4 border-[var(--color-text)] object-cover h-[300px] md:h-[450px] transition-all duration-300 hover:scale-105 hover:opacity-90 hover:rotate-1">
+                    <button class="nav-link-btn btn btn-accent2 text-lg md:text-xl shadow-lg" data-page="toolkit">
+                        Start your journey here
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-toolkit" class="page-content hidden" data-page="toolkit">
+            <div class="max-w-6xl mx-auto px-6 py-16 md:py-24">
+                
+                <div class="max-w-5xl mx-auto mb-16 md:mb-32 fade-in-on-scroll">
+                    <div class="bg-white rounded-3xl shadow-2xl p-6 md:p-12 flex flex-col md:flex-row items-center gap-8 md:gap-12 border-4 border-[var(--color-text)] transform hover:scale-[1.01] transition-transform duration-500">
+                        
+                        <div class="w-full md:w-1/2 relative">
+                            <img src="tool.png" 
+                                 alt="3D Social Media Illustration" 
+                                 class="floating-animation w-full object-cover rounded-xl shadow-md border-2 border-gray-100">
+                        </div>
+
+                        <div class="w-full md:w-1/2 text-left space-y-4">
+                            <h2 class="text-4xl md:text-5xl font-heading font-black text-black slide-in-right delay-100">
+                                The Responsible Marites
+                                <span class="text-[var(--color-primary)]">Toolkit</span>
+                            </h2>
+                            
+                            <h3 class="text-xl font-bold text-black flex items-center gap-2 slide-in-right delay-200">
+                                Your Guide to Smarter Chismis and Wiser Clicking! <i class="ph-fill ph-chat-circle-dots text-gray-400"></i>
+                            </h3>
+                            
+                            <p class="text-gray-600 leading-relaxed slide-in-right delay-300">
+                                Ready to level up your Marites game? This section is packed with fun, easy-to-use tools 
+                                to help you understand how gossip and online talk really work — and how to handle them responsibly.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <hr class="styled">
+
+                <div class="text-center max-w-4xl mx-auto my-16 md:my-24 fade-in-on-scroll">
+                    <h2 class="font-title text-4xl md:text-6xl text-[var(--color-text)] mb-4">Explore the <span class="text-[var(--color-primary)]">Toolkit Modules</span></h2>
+                    <h3 class="font-heading text-xl md:text-3xl text-[var(--color-text)] mb-6">Learn, Laugh, and Reflect — One Click at a Time!</h3>
+                    <p class="text-[var(--color-text)] text-base md:text-lg mb-12">
+                        Welcome to the heart of the Responsible Marites Toolkit!
+                        Each module is designed to turn your curiosity into awareness and your chismis habits into
+                        opportunities for reflection. Click through these four interactive modules and discover how to become
+                        a truly Matalinong Marites — sharp, kind, and socially aware. 🌸
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                        <div class="flex flex-col rounded-2xl shadow-xl overflow-hidden cursor-pointer transform hover:scale-105 hover:shadow-2xl transition-all duration-300 border-4 border-[var(--color-text)] hover:border-[var(--color-primary)]" onclick="openModal('modal-know-your-marites')">
+                            <img src="know.png" alt="Know Your Marites" class="w-full h-64 object-cover">
+                            <div class="bg-[var(--color-accent2)] p-6 flex-grow">
+                                <h4 class="font-heading text-xl md:text-2xl text-white">Know Your Marites</h4>
+                            </div>
+                        </div>
+                        <div class="flex flex-col rounded-2xl shadow-xl overflow-hidden cursor-pointer transform hover:scale-105 hover:shadow-2xl transition-all duration-300 border-4 border-[var(--color-text)] hover:border-[var(--color-primary)]" onclick="openModal('modal-decoding')">
+                            <img src="decode.png" alt="Decoding The Blind Item" class="w-full h-64 object-cover">
+                            <div class="bg-[var(--color-primary)] p-6 flex-grow">
+                                <h4 class="font-heading text-xl md:text-2xl text-white">Decoding The Blind Item</h4>
+                            </div>
+                        </div>
+                        <div class="flex flex-col rounded-2xl shadow-xl overflow-hidden cursor-pointer transform hover:scale-105 hover:shadow-2xl transition-all duration-300 border-4 border-[var(--color-text)] hover:border-[var(--color-primary)]" onclick="openModal('modal-guide')">
+                            <img src="usisero.png" alt="Matalinong Usisero Guide" class="w-full h-64 object-cover">
+                            <div class="bg-[var(--color-accent1)] p-6 flex-grow">
+                                <h4 class="font-heading text-xl md:text-2xl text-white">Matalinong Usisero Guide</h4>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-[var(--color-text)] text-lg mb-4">🕵️‍♀️ <span class="font-bold">Ready to Begin?</span></p>
+                    <p class="text-[var(--color-text)] text-base md:text-lg max-w-2xl mx-auto">
+                        Choose a module, read freely, and let each lesson bring you closer to becoming a more thoughtful,
+                        empowered, and responsible Marites. 👩‍🎓
+                    </p>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-6 fade-in-on-scroll">
+                    <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg border-4 border-[var(--color-text)] hover:shadow-xl hover:border-[var(--color-primary)] hover:-translate-y-2 hover:rotate-2 transition-all duration-300">
+                        <h4 class="font-heading text-xl mb-4 text-[var(--color-text)]">🔎 The Game Behind the Guess</h4>
+                        <p class="text-[var(--color-text)] mb-6 text-sm md:text-base">
+                            Here's your detective hat, Marites! 🕵️‍♀️ This interactive module
+                            turns gossip into a fun puzzle that reveals the hidden mechanics of persuasion.
+                            Instead of asking, "Sino 'yan?" this module asks, "Paano tayo pinapaniwala?"
+                            You'll unpack how limited details, coded clues, and crowd guessing create an illusion of truth. Try a
+                            mini-game where you decode sample blind items — and see how easy it is to be misled!
+                            🧠 It's not about finding names — it's about finding meaning.
+                        </p>
+                        <button class="w-full btn text-lg" onclick="openModal('modal-mini-game')">
+                            CLICK TO BEGIN 
+                        </button>
+                    </div>
+
+                    <button class="w-full bg-white p-6 rounded-2xl shadow-lg border-4 border-[var(--color-text)] text-left flex justify-between items-center group hover:shadow-xl hover:border-[var(--color-primary)] hover:-translate-y-2 hover:rotate-2 transition-all duration-300" onclick="openModal('modal-pledge')">
+                        <span class="font-heading text-lg md:text-xl text-[var(--color-text)] group-hover:text-[var(--color-primary)] transition-colors duration-300">The Responsible Marites Pledge 🤞🏻</span>
+                        <svg class="w-6 h-6 text-gray-500 group-hover:text-[var(--color-primary)] transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="page-campaign" class="page-content hidden" data-page="campaign">
+            <div class="max-w-6xl mx-auto px-6 py-16 md:py-24">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16 md:mb-24 fade-in-on-scroll">
+                    <div class="order-2 md:order-1 text-center md:text-left">
+                        <h2 class="font-title text-4xl md:text-6xl text-[var(--color-text)] mb-4">Digital Literacy <span class="text-[var(--color-primary)]">Campaign</span></h2>
+                        <h3 class="font-heading text-xl md:text-3xl text-[var(--color-text)] mb-6">Chismis na May Konsensya. Usisero, Pero Matalino.</h3>
+                        <p class="text-[var(--color-text)] text-base md:text-lg mb-6">
+                            Now that you've explored the toolkit, it's time to
+                            take the advocacy beyond the website and into
+                            the digital world! 🌍✨
+                        </p>
+                        <p class="text-gray-700 text-base md:text-lg">
+                            The Digital Literacy Campaign turns the lessons of
+                            the Responsible Marites Toolkit into fun, shareable,
+                            and thought-provoking online experiences. It's all
+                            about inspiring every Filipino netizen to scroll
+                            smarter, share kinder, and think deeper — while
+                            still enjoying the colorful and relatable world of
+                            tsismis! 💖💬
+                        </p>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <img src="mundo.png" alt="Digital world" class="rounded-2xl shadow-xl w-full border-4 border-[var(--color-text)] object-cover h-[300px] md:h-[500px] transition-all duration-300 hover:scale-105 hover:opacity-90 hover:rotate-1">
+                    </div>
+                </div>
+
+                <hr class="styled">
+
+                <div class="max-w-4xl mx-auto text-center mb-16 md:mb-24 fade-in-on-scroll">
+                    <h2 class="font-title text-4xl md:text-6xl text-[var(--color-text)] mb-6">Why Join the <span class="text-[var(--color-primary)]">Campaign?</span></h2>
+                    <p class="text-base md:text-lg text-[var(--color-text)] mb-10 leading-relaxed">
+                        This isn't just about stopping gossip; it's about changing the conversation. By joining, you're helping to:
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                        <div class="interactive-card hover-bg-red p-6 rounded-2xl shadow-lg border-4 border-[var(--color-text)]">
+                            <h4 class="font-heading text-xl text-[var(--color-primary)] mb-3">Spread Awareness</h4>
+                            <p class="text-sm">Share practical tips on how to spot misinformation and emotional bait in online posts.</p>
+                        </div>
+                        
+                        <div class="interactive-card hover-bg-blue p-6 rounded-2xl shadow-lg border-4 border-[var(--color-text)]">
+                            <h4 class="font-heading text-xl text-[var(--color-accent2)] mb-3">Build Community</h4>
+                            <p class="text-sm">Connect with other "Matalinong Marites" who value truth, empathy, and responsible sharing.</p>
+                        </div>
+                        
+                        <div class="interactive-card hover-bg-orange p-6 rounded-2xl shadow-lg border-4 border-[var(--color-text)]">
+                            <h4 class="font-heading text-xl text-[var(--color-accent1)] mb-3">Inspire Change</h4>
+                            <p class="text-sm">Encourage a positive shift in our online culture, one thoughtful post at a time.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="max-w-7xl mx-auto mb-16 md:mb-24 fade-in-on-scroll">
+                    <h3 class="font-heading text-2xl md:text-3xl text-center text-[var(--color-text)] mb-4">Get Inspired: Join the Movement</h3>
+                    <p class="text-base md:text-lg text-center text-[var(--color-text)] mb-8 font-semibold">
+                        Watch TED Talks on: Fighting Misinformation/Disinformation on Social Media/Digital Age
+                    </p>
+                    
+                    <div id="video-slider" class="slider-container bg-[var(--color-text)] rounded-2xl shadow-2xl p-4 border-4 border-[var(--color-text)]">
+                        <div class="slider-slide active">
+                            <div class="aspect-w-16 aspect-h-9">
+                                <iframe class="rounded-lg w-full h-[250px] md:h-[500px]" src="https://www.youtube.com/embed/qtsSFHGb8EY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="slider-slide">
+                            <div class="aspect-w-16 aspect-h-9">
+                                <iframe class="rounded-lg w-full h-[250px] md:h-[500px]" src="https://www.youtube.com/embed/woNn5FlTaVA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="slider-slide">
+                            <div class="aspect-w-16 aspect-h-9">
+                                <iframe class="rounded-lg w-full h-[250px] md:h-[500px]" src="https://www.youtube.com/embed/sgHHRVH0NFo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                        </div>
+
+                        <a class="slider-arrow left-4" onclick="plusSlides(-1)">&#10094;</a>
+                        <a class="slider-arrow right-4" onclick="plusSlides(1)">&#10095;</a>
+
+                        <div class="slider-dots">
+                            <span class="slider-dot active !bg-white" onclick="currentSlide(1)"></span>
+                            <span class="slider-dot !bg-gray-400" onclick="currentSlide(2)"></span>
+                            <span class="slider-dot !bg-gray-400" onclick="currentSlide(3)"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="styled">
+
+                <div class="max-w-3xl mx-auto space-y-6 mb-16 md:mb-24 fade-in-on-scroll">
+                    <h3 class="font-heading text-2xl md:text-3xl text-center text-[var(--color-text)] mb-8">How You Can Participate</h3>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border-4 border-[var(--color-text)] hover:shadow-xl hover:border-[var(--color-primary)] hover:-translate-y-2 hover:rotate-2 transition-all duration-300 cursor-default">
+                        <p class="text-lg text-[var(--color-text)] mb-4">
+                            <span class="font-bold">🎬 Social Media Reels & Posts</span> — Watch, laugh, and learn from quick skits and
+                            reminders that show how “chika” can be fun and responsible at the same time.
+                        </p>
+                        <h5 class="font-heading text-base text-[var(--color-text)] mb-2">How to Join:</h5>
+                        <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                            <li>Follow our official (fictional) accounts on Instagram, TikTok, and Facebook (stay tuned!)</li>
+                            <li>Share our posts with your friends and family.</li>
+                            <li>Create your own "responsible chika" video and tag us!</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border-4 border-[var(--color-text)] hover:shadow-xl hover:border-[var(--color-primary)] hover:-translate-y-2 hover:rotate-2 transition-all duration-300 cursor-default">
+                        <p class="text-lg text-[var(--color-text)] mb-4">
+                            <span class="font-bold">🎯 #MatalinongMarites Challenge</span> — Use your creativity! Reframe a gossip
+                            headline into a more mindful message and share it with the hashtag. Let's
+                            make responsible posting the new trend!
+                        </p>
+                        <h5 class="font-heading text-base text-[var(--color-text)] mb-2">How to Join:</h5>
+                        <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                            <li>Find a vague or sensational online headline.</li>
+                            <li>Create a new post reframing it with a question (e.g., "Is this verified?").</li>
+                            <li>Add a thoughtful caption about responsible sharing.</li>
+                            <li>Use the hashtag <span class="font-bold text-[var(--color-primary)]">#MatalinongMarites</span>.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border-4 border-[var(--color-text)] hover:shadow-xl hover:border-[var(--color-primary)] hover:-translate-y-2 hover:rotate-2 transition-all duration-300 cursor-default">
+                        <p class="text-lg text-[var(--color-text)]">
+                            <span class="font-bold">🍀 Anong Klase Kang Marites? Quiz</span> — Take our short quiz to find out if you're a
+                            Sensationalist, Insider, or Puzzle-Maker — and get tips on how to upgrade your
+                            Marites habits based on your score results!
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="text-center mb-16 md:mb-24 fade-in-on-scroll">
+                    <a href="https://forms.gle/pWsfa6uwVRkb8FFd8" target="_blank" rel="noopener noreferrer" class="btn text-xl transition-all duration-300 transform hover:scale-105">
+                        TAKE THE QUIZ 
+                    </a>
+                </div>
+
+                <div class="max-w-4xl mx-auto text-center fade-in-on-scroll">
+                    <img src="certified.png" alt="Marites with a mission" class="rounded-2xl shadow-xl w-full mb-8 border-4 border-[var(--color-text)] object-cover h-[300px] md:h-[500px] transition-all duration-300 hover:scale-105 hover:opacity-90 hover:rotate-1">
+                    <p class="text-[var(--color-text)] text-lg">
+                        With all these lessons applied, you are now a CERTIFIED RESPONSIBLE MARITES! 🌍✨
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="page-about" class="page-content hidden" data-page="about">
+             <div class="max-w-6xl mx-auto px-6 py-16 md:py-24">
+
+                <div class="text-center max-w-4xl mx-auto mb-16 md:mb-24 fade-in-on-scroll">
+                    <h2 class="font-title text-4xl md:text-6xl text-[var(--color-text)] mb-4">About the <span class="text-[var(--color-primary)]">Responsible Marites Project</span></h2>
+                    <h3 class="font-heading text-xl md:text-3xl text-[var(--color-text)] mb-8">From Chismis to Change: Turning Gossip into Growth 🌿</h3>
+                    <img src="about.png" alt="About the project" class="rounded-2xl shadow-xl w-full border-4 border-[var(--color-text)] object-cover h-[300px] md:h-[450px] transition-all duration-300 hover:scale-105 hover:opacity-90 hover:rotate-1">
+                </div>
+
+                <div class="max-w-4xl mx-auto bg-white p-6 md:p-8 rounded-2xl shadow-lg border-4 border-[var(--color-text)] mb-16 md:mb-24 hover:shadow-xl hover:border-[var(--color-primary)] hover:-translate-y-2 hover:rotate-2 transition-all duration-300 fade-in-on-scroll">
+                    <p class="text-base md:text-lg text-[var(--color-text)] mb-6">
+                        Every "Marites" has a story — and this one began with a study that asked a simple but powerful
+                        question: <span class="font-bold italic">What makes gossip so persuasive online?</span>
+                    </p>
+                    <p class="text-base md:text-lg text-gray-700 mb-6">
+                        The Responsible Marites Toolkit and Digital Literacy Campaign were born from the thesis
+                        <span class="font-bold">“Communicative Strategies of a Digital "Marites": A Content Analysis of Three Gossip Personalities'
+                        Rhetoric in Philippine Online Media.”</span>
+                    </p>
+                    <p class="text-base md:text-lg text-gray-700 mb-6">
+                        The research looked closely at how three well-known Filipino figures — Xian Gaza, Ogie Diaz, and Mike
+                        Lim (Fashion Pulis) — use ethos (credibility), pathos (emotion), and logos (logic) to shape gossip and
+                        influence public opinion. 
+                    </p>
+                    <p class="text-base md:text-lg text-gray-700">
+                        What the study discovered is that "Marites culture" is more than just entertainment — it's
+                        communication in action. It connects people, builds communities, and reflects how Filipinos make
+                        sense of truth, emotion, and belonging in the digital age. But it can also spread misinformation and
+                        harm if used carelessly. <br>
+
+                
+                        <br>The toolkit/campaign is inspired by our study's findings: <br>
+
+                        <strong>Xian Gaza — The Sensationalist:</strong>
+                        Uses shock and drama to provoke reactions and polarize audiences.
+
+                        <strong>Ogie Diaz — The Insider:</strong>
+                        Builds trust through credibility, empathy, and conversational commentary.
+
+                        <strong> Mike Lim (Fashion Pulis) — The Puzzle-Maker: </strong>
+                        Engages audiences through anonymity, clues, and interactive blind-item puzzles.
+
+                        <br> —and how they use these <strong>Communicative Strategies</strong> to shape the <strong>"Marites" Culture</strong> in the Philippines. <br>
+                    
+                    </p>
+                </div>
+                
+                <div class="max-w-4xl mx-auto mb-12 fade-in-on-scroll">
+                    <p class="text-lg md:text-xl text-[var(--color-text)] font-heading mb-8">
+                        That's where this project comes in. 🌸 <br>
+                        The Responsible Marites Toolkit transforms academic insights into practical lessons for everyday life
+                        online. It empowers users to:
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16 md:mb-24">
+                        <div class="interactive-card hover-bg-red p-6 rounded-2xl shadow-lg border-4 border-[var(--color-text)] text-center">
+                            <span class="text-3xl mb-3 block">✨</span>
+                            <p class="text-base md:text-lg font-semibold">Understand how gossip influences thought and behavior.</p>
+                        </div>
+                        <div class="interactive-card hover-bg-orange p-6 rounded-2xl shadow-lg border-4 border-[var(--color-text)] text-center">
+                            <span class="text-3xl mb-3 block">🤔</span>
+                            <p class="text-base md:text-lg font-semibold">Reflect before sharing or reacting on social media.</p>
+                        </div>
+                        <div class="interactive-card hover-bg-blue p-6 rounded-2xl shadow-lg border-4 border-[var(--color-text)] text-center">
+                            <span class="text-3xl mb-3 block">💖</span>
+                            <p class="text-base md:text-lg font-semibold">Choose curiosity with conscience — and kindness with truth.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center fade-in-on-scroll">
+                    <div class="text-center md:text-left">
+                        <p class="text-base md:text-lg text-[var(--color-text)] mb-6">
+                            Created by communication students of
+                            Assumption College, this project stands
+                            as both a media literacy tool and a social
+                            reminder that being a Marites isn't a flaw
+                            — it's an opportunity to use our voices
+                            wisely.
+                        </p>
+                        <p class="text-base md:text-lg text-gray-700">
+                            So whether you're here to learn, reflect, or
+                            simply explore, remember:
+                            <span class="font-bold block mt-4">👉 A true Marites doesn't just spread
+                            stories — she spreads awareness. 💖</span>
+                        </p>
+                    </div>
+                    <div>
+                        <img src="laz.png" alt="Digital safety" class="rounded-2xl shadow-xl w-full border-4 border-[var(--color-text)] object-cover h-[300px] md:h-[450px] transition-all duration-300 hover:scale-105 hover:opacity-90 hover:rotate-1">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[var(--color-accent2)] text-center py-4 px-4 mt-16 z-50 shadow-inner"> 
+        <div class="marquee-container py-1 md:py-2">
+            <div class="marquee-content text-sm md:text-base text-white"> 
+                <span class="marquee-item">🌸 RESPONSIBLE MARITES TOOLKIT AND DIGITAL LITERACY CAMPAIGN 🌸</span>
+                <span class="marquee-item">🌸 RESPONSIBLE MARITES TOOLKIT AND DIGITAL LITERACY CAMPAIGN 🌸</span>
+                <span class="marquee-item">🌸 RESPONSIBLE MARITES TOOLKIT AND DIGITAL LITERACY CAMPAIGN 🌸</span>
+                <span class="marquee-item">🌸 RESPONSIBLE MARITES TOOLKIT AND DIGITAL LITERACY CAMPAIGN 🌸</span>
+            </div>
+            <div class="marquee-content text-sm md:text-base text-white"> 
+                <span class="marquee-item">🌸 RESPONSIBLE MARITES TOOLKIT AND DIGITAL LITERACY CAMPAIGN 🌸</span>
+                <span class="marquee-item">🌸 RESPONSIBLE MARITES TOOLKIT AND DIGITAL LITERACY CAMPAIGN 🌸</span>
+                <span class="marquee-item">🌸 RESPONSIBLE MARITES TOOLKIT AND DIGITAL LITERACY CAMPAIGN 🌸</span>
+                <span class="marquee-item">🌸 RESPONSIBLE MARITES TOOLKIT AND DIGITAL LITERACY CAMPAIGN 🌸</span>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modal-know-your-marites" class="modal" onclick="closeModal('modal-know-your-marites')">
+        <div class="modal-content text-center p-4 md:p-8 w-[95%] md:w-[90%]" onclick="event.stopPropagation()">
+            <button class="absolute top-4 right-6 text-[var(--color-text)] hover:text-[var(--color-primary)] transition-colors duration-300" onclick="closeModal('modal-know-your-marites')">
+                <i class="ph ph-x text-3xl"></i>
+            </button>
+            
+            <div class="text-left mb-4">
+                <h3 class="font-title text-2xl md:text-4xl text-[var(--color-primary)] mb-2">KNOW YOUR MARITES</h3>
+                <p class="text-base md:text-lg font-heading text-[var(--color-text)]">🎭 Meet the Personalities of Online Gossip</p>
+                <p class="text-[var(--color-text)] text-sm md:text-base mt-2">
+                    Every “Marites” has a style! This module introduces you to the three digital
+                    archetypes uncovered in the study:
+                </p>
+            </div>
+
+            <div id="marites-slider" class="slider-container relative mx-auto max-w-[90%] md:max-w-lg mt-6">
+                
+                <div class="slider-slide active fade-in-on-scroll">
+                    <img src="sensational.png" alt="The Sensationalist" class="mx-auto rounded-2xl shadow-md w-40 h-40 md:w-64 md:h-64 object-cover mb-4 border-4 border-[var(--color-text)]">
+                    <h4 class="font-heading text-xl text-[var(--color-primary)]">👑 The Sensationalist</h4>
+                    <p class="text-[var(--color-text)] font-bold text-lg mt-1">
+                        thrives on controversy and emotional shock.
+                    </p>
+                </div>
+
+                <div class="slider-slide fade-in-on-scroll">
+                    <img src="inside.png" alt="The Insider" class="mx-auto rounded-2xl shadow-md w-40 h-40 md:w-64 md:h-64 object-cover mb-4 border-4 border-[var(--color-text)]">
+                    <h4 class="font-heading text-xl text-[var(--color-primary)]">🗞️ The Insider</h4>
+                    <p class="text-[var(--color-text)] font-bold text-lg mt-1">
+                        trusted and relatable, sharing stories with “inside” knowledge.
+                    </p>
+                </div>
+
+                <div class="slider-slide fade-in-on-scroll">
+                    <img src="puzzle.png" alt="The Puzzle-Maker" class="mx-auto rounded-2xl shadow-md w-40 h-40 md:w-64 md:h-64 object-cover mb-4 border-4 border-[var(--color-text)]">
+                    <h4 class="font-heading text-xl text-[var(--color-primary)]">🕵️‍♀️ The Puzzle-Maker</h4>
+                    <p class="text-[var(--color-text)] font-bold text-lg mt-1">
+                        mysterious, coded, and keeps everyone guessing.
+                    </p>
+                </div>
+
+                <a class="slider-arrow !text-[var(--color-text)] !bg-transparent hover:!bg-gray-100 !w-12 !h-12 left-0 top-1/2 -translate-y-1/2 !text-4xl" onclick="plusMaritesSlides(-1)">
+                    <i class="ph ph-caret-left"></i>
+                </a>
+                <a class="slider-arrow !text-[var(--color-text)] !bg-transparent hover:!bg-gray-100 !w-12 !h-12 right-0 top-1/2 -translate-y-1/2 !text-4xl" onclick="plusMaritesSlides(1)">
+                    <i class="ph ph-caret-right"></i>
+                </a>
+            </div>
+
+            <div class="mt-8 text-sm font-semibold text-[var(--color-text)]">
+                This module will help you recognize how a persona uses ethos (credibility), pathos (emotional appeal), and logos (logical reasoning) to win your attention and trust.
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-decoding" class="modal" onclick="closeModal('modal-decoding')">
+        <div class="modal-content w-[95%] md:w-full" onclick="event.stopPropagation()">
+            <button class="absolute top-4 right-6 text-[var(--color-text)] hover:text-[var(--color-primary)] transition-colors duration-300" onclick="closeModal('modal-decoding')">
+                <i class="ph ph-arrow-u-turn-left text-4xl"></i>
+            </button>
+            <h3 class="font-title text-3xl md:text-4xl text-[var(--color-accent1)] mb-4 mt-8">Decoding the Blind Item</h3>
+            <p class="text-lg font-heading text-[var(--color-text)] mb-6">🔎 The Game Behind the Guess</p>
+            <p class="text-[var(--color-text)] text-base mb-4">
+                Here's your detective hat, Marites! 🕵️‍♀️ This interactive module
+                turns gossip into a fun puzzle that reveals the hidden
+                mechanics of persuasion.
+            </p>
+            <p class="text-[var(--color-text)] text-base mb-4">
+                Instead of asking, "Sino 'yan?" this module asks, "Paano tayo
+                pinapaniwala?"
+            </p>
+            <p class="text-[var(--color-text)] text-base mb-4">
+                You'll unpack how limited details, coded clues, and crowd
+                guessing create an illusion of truth. Try a mini-game where
+                you decode sample blind items — and see how easy it is to
+                be misled!
+            </p>
+            <p class="text-[var(--color-text)] text-base font-semibold">
+                🧠 It's not about finding names — it's about finding meaning.
+            </p>
+        </div>
+    </div>
+
+    <div id="modal-guide" class="modal" onclick="closeModal('modal-guide')">
+        <div class="modal-content w-[95%] md:w-full" onclick="event.stopPropagation()">
+            <button class="absolute top-4 right-6 text-[var(--color-text)] hover:text-[var(--color-primary)] transition-colors duration-300" onclick="closeModal('modal-guide')">
+                <i class="ph ph-arrow-u-turn-left text-4xl"></i>
+            </button>
+            <h3 class="font-title text-3xl md:text-4xl text-[var(--color-accent1)] mb-4 mt-8">Matalinong Usisero Guide</h3>
+            <p class="text-lg font-heading text-[var(--color-text)] mb-6">Gossip with Grace, Share with Sense</p>
+            <p class="text-[var(--color-text)] text-base mb-4">
+                End your learning journey with reflection and action. This
+                guide invites you to take the Responsible Marites Pledge, a
+                reminder to think critically, stay kind, and use your voice
+                responsibly online.
+            </p>
+            <p class="text-[var(--color-text)] text-base mb-4">
+                You can download or share this pledge and challenge
+                friends to do the same.
+            </p>
+            <p class="text-[var(--color-text)] text-base mb-4">
+                It also features short reminders and reflective questions like:
+            </p>
+            <ul class="list-disc list-inside space-y-2 text-[var(--color-text)] text-base mb-6 ml-4">
+                <li>"What's my intention in sharing this?"</li>
+                <li>"Could this post harm someone?"</li>
+                <li>"Is this fact or feeling?"</li>
+            </ul>
+            <p class="text-[var(--color-text)] text-base font-semibold">
+                Because being curious is fine — but being conscious is
+                better.
+            </p>
+        </div>
+    </div>
+
+    <div id="modal-pledge" class="modal" onclick="closeModal('modal-pledge')">
+        <div class="modal-content w-[95%] md:w-full" onclick="event.stopPropagation()">
+            <button class="absolute top-4 right-6 text-[var(--color-text)] hover:text-[var(--color-primary)] transition-colors duration-300" onclick="closeModal('modal-pledge')">
+                <i class="ph ph-arrow-u-turn-left text-4xl"></i>
+            </button>
+            <h3 class="font-title text-3xl md:text-4xl text-[var(--color-text)] mb-6 mt-8">The Responsible Marites Pledge</h3>
+            <div class="space-y-4 text-base md:text-lg text-[var(--color-text)]">
+                <p>I am a Marites with a Mission.</p>
+                <p>I will stay curious — but also conscious.</p>
+                <p>I will think before I react.</p>
+                <p>I will pause before I share.</p>
+                <p>I will check before I believe.</p>
+                <p>I will be kind even when the topic is controversial.</p>
+                <p>I will consider the real people behind every story.</p>
+                <p>I will choose truth over tea, empathy over entertainment,
+                and integrity over impulse.</p>
+                <br>
+                <p class="font-semibold">I am a Matalinong Usisero —
+                and my curiosity comes with conscience. 🌿</p>
+                <br>
+                <p class="font-semibold text-base">✨ Because being curious is fine — but being conscious is better.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-mini-game" class="modal" onclick="closeModal('modal-mini-game')">
+        <div class="modal-content !max-w-4xl !bg-[var(--color-primary)] border-4 !border-[var(--color-text)] w-[95%] md:w-full" onclick="event.stopPropagation()">
+            
+            <div id="game-slider" class="slider-container">
+                <div class="slider-slide active p-4 md:p-6">
+                    <h4 class="font-heading text-xl md:text-2xl text-white mb-4">🎮 The Blind Item Mini-Game</h4>
+                    <p class="text-white text-sm md:text-lg mb-6">
+                        This module invites you to put on a detective hat and analyze blind items like a media-literate Marites. The
+                        goal is to shift the mindset from: <span class="font-bold text-black">❌ "Sino 'yan?"</span> to <span class="font-bold text-green-300">✓ "Paano ako pinapaniwala?"</span>
+                        Instead of guessing identities, you will learn to break down the structure, rhetorical strategies, and
+                        persuasive techniques commonly found in blind items.
+                    </p>
+                    
+                    <p class="font-semibold text-[var(--color-text)] text-base md:text-xl italic bg-white/90 p-4 rounded-lg mb-6 shadow-lg">
+                        “Isang sikat na influencer ang biglang nag-unfollow sa ka-collab niya after a 'private
+                        misunderstanding.' Ayon sa isang source, 'sobrang nasaktan' daw si Influencer A dahil hindi niya
+                        inasahan ang ginawa ni Influencer B.”
+                    </p>
+
+                    <div class="text-white text-base md:text-lg">
+                        <p class="font-bold mb-2 text-lg">❓ Ano ang una mong napansin?</p>
+                        <ul class="list-disc list-inside ml-4 space-y-1">
+                            <li>The emotion?</li>
+                            <li>The vagueness?</li>
+                            <li>The "source"?</li>
+                            <li>The selective detail?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="slider-slide p-4 md:p-6">
+                    <h4 class="font-heading text-xl md:text-2xl text-white mb-4">🎮 The Blind Item Mini-Game</h4>
+                    <p class="text-white text-sm md:text-lg mb-6">
+                        This module invites you to put on a detective hat... 
+                    </p>
+
+                    <div class="text-white text-base md:text-lg">
+                        <p class="font-bold mb-2 text-lg">Which rhetorical appeal is strongest?</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li><span class="font-semibold">Pathos</span> – emotional manipulation</li>
+                            <li><span class="font-semibold">Ethos</span> – fake credibility via anonymous tipster</li>
+                            <li><span class="font-semibold">Logos</span> – sequence of clues that look logical but lack evidence</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="slider-slide p-4 md:p-6">
+                    <h4 class="font-heading text-xl md:text-2xl text-white mb-4">🎮 The Blind Item Mini-Game</h4>
+                    <p class="text-white text-sm md:text-lg mb-6">
+                        This module invites you to put on a detective hat... (intro text)
+                    </p>
+
+                    <div class="text-white text-base md:text-lg">
+                        <p class="font-bold mb-2 text-lg">Reflection question</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2">
+                            <li>"How does the structure of a blind item influence your assumptions?"</li>
+                            <li>"Did the original blind item make you imagine specific people? Why?"</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="slider-slide p-4 md:p-6">
+                    <h4 class="font-heading text-xl md:text-2xl text-white mb-4">🎮 The Blind Item Mini-Game</h4>
+                     <div class="text-center py-12">
+                        <p class="font-semibold text-white text-2xl md:text-3xl mb-4">
+                            Hindi masama maging curious—masama lang kung hindi tayo nag-iisip, diba?.
+                        </p>
+                        
+                        <p class="font-bold text-white text-3xl md:text-4xl">
+                            Be curious, but always responsible.
+                        </p>
+                    </div>
+                </div>
+
+                <a class="slider-arrow !text-white !bg-white/20 left-4 hover:!bg-white/40" onclick="plusGameSlides(-1)">&#10094;</a>
+                <a class="slider-arrow !text-white !bg-white/20 right-4 hover:!bg-white/40" onclick="plusGameSlides(1)">&#10095;</a>
+                <button class="absolute bottom-4 right-6 text-white hover:text-gray-200 transition-colors duration-300" onclick="closeModal('modal-mini-game')">
+                    <i class="ph ph-arrow-u-turn-left text-4xl"></i>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- Mobile Menu Logic ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('open')) {
+                menu.classList.remove('open');
+                setTimeout(() => { menu.style.display = 'none'; }, 300); // Wait for transition
+            } else {
+                menu.style.display = 'flex';
+                setTimeout(() => { menu.classList.add('open'); }, 10); // Allow display:flex to apply first
+            }
+        }
+
+        // --- Page Navigation ---
+        const navLinks = document.querySelectorAll('.nav-link');
+        const navLinkBtns = document.querySelectorAll('.nav-link-btn');
+        const pages = document.querySelectorAll('.page-content');
+
+        function showPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.add('hidden');
+                page.classList.remove('page-fade-in'); // Remove animation class
+            });
+            // Show the target page
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                // Add animation class
+                targetPage.classList.add('page-fade-in');
+            }
+            // Update active nav link
+            navLinks.forEach(link => {
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                showPage(link.dataset.page);
+            });
+        });
+
+        navLinkBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                showPage(btn.dataset.page);
+            });
+        });
+        
+        // --- Modal Logic ---
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'flex';
+                modal.style.alignItems = 'center';
+                modal.style.justifyContent = 'center';
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        // Close modal on escape key
+        window.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.style.display = 'none';
+                });
+            }
+        });
+
+        // --- Video Slider Logic ---
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.querySelectorAll('#video-slider .slider-slide');
+            let dots = document.querySelectorAll('#video-slider .slider-dot');
+            if (n > slides.length) { slideIndex = 1 }
+            if (n < 1) { slideIndex = slides.length }
+            
+            for (i = 0; i < slides.length; i++) {
+                slides[i].classList.remove('active');
+                // Stop video when changing slide
+                let iframe = slides[i].querySelector('iframe');
+                if (iframe) {
+                    iframe.src = iframe.src; // This reloads the iframe, stopping the video
+                }
+            }
+            for (i = 0; i < dots.length; i++) {
+                dots[i].classList.remove('active');
+            }
+            
+            slides[slideIndex - 1].classList.add('active');
+            dots[slideIndex - 1].classList.add('active');
+        }
+
+        // --- Mini-Game Slider Logic ---
+        let gameSlideIndex = 1;
+        showGameSlides(gameSlideIndex);
+
+        function plusGameSlides(n) {
+            showGameSlides(gameSlideIndex += n);
+        }
+
+        function showGameSlides(n) {
+            let i;
+            let slides = document.querySelectorAll('#game-slider .slider-slide');
+            if (n > slides.length) { gameSlideIndex = 1 }
+            if (n < 1) { gameSlideIndex = slides.length }
+            
+            for (i = 0; i < slides.length; i++) {
+                slides[i].classList.remove('active');
+            }
+            
+            slides[gameSlideIndex - 1].classList.add('active');
+        }
+        
+        // --- Init ---
+        // Show home page by default
+        showPage('home');
+        
+        // --- Scroll Animation Observer ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                } else {
+                    // Optional: remove class to re-animate on scroll up
+                    // entry.target.classList.remove('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.1 // Trigger when 10% of the element is visible
+        });
+
+        const elementsToAnimate = document.querySelectorAll('.fade-in-on-scroll');
+        elementsToAnimate.forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- Marites Modal Slider Logic ---
+        let maritesSlideIndex = 1;
+        showMaritesSlides(maritesSlideIndex);
+
+        function plusMaritesSlides(n) {
+            showMaritesSlides(maritesSlideIndex += n);
+        }
+
+        function showMaritesSlides(n) {
+            let i;
+            let slides = document.querySelectorAll('#marites-slider .slider-slide');
+            if (n > slides.length) { maritesSlideIndex = 1 }
+            if (n < 1) { maritesSlideIndex = slides.length }
+            
+            for (i = 0; i < slides.length; i++) {
+                slides[i].classList.remove('active');
+                slides[i].style.display = "none"; // Ensure they are hidden
+            }
+            
+            slides[maritesSlideIndex - 1].classList.add('active');
+            slides[maritesSlideIndex - 1].style.display = "block"; // Show active
+        }
+
+    </script>
+
+</body>
+</html>
